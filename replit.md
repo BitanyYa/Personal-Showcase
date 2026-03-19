@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── portfolio/          # React + Vite portfolio frontend
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -34,6 +35,29 @@ artifacts-monorepo/
 ├── tsconfig.json           # Root TS project references
 └── package.json            # Root package with hoisted devDeps
 ```
+
+## Portfolio Features
+
+The portfolio app has these sections:
+- **Hero** — Name, job title, tagline, and CTA buttons
+- **About** — Bio, location, and social links
+- **Skills** — Grouped by category (Frontend, Backend, Tools) with level indicators
+- **Projects** — Cards with title, description, tags, and links
+- **Contact** — Form to send messages (stored in database)
+
+## API Endpoints
+
+- `GET /api/portfolio/profile` — Portfolio owner's profile
+- `GET /api/portfolio/projects` — List of projects
+- `GET /api/portfolio/skills` — Skills grouped by category
+- `POST /api/portfolio/contact` — Send a contact message
+
+## Database Tables
+
+- `profile` — Owner's profile info
+- `projects` — Portfolio projects
+- `skills` — Skills with category and level
+- `contact_messages` — Messages sent via contact form
 
 ## TypeScript & Composite Projects
 
@@ -57,22 +81,26 @@ Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
 - App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
 - Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- Routes: `src/routes/portfolio.ts` — portfolio API routes
 - Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+
+### `artifacts/portfolio` (`@workspace/portfolio`)
+
+React + Vite portfolio frontend. Single-page app with smooth scroll.
+
+- Sections: Hero, About, Skills, Projects, Contact
+- Uses `@workspace/api-client-react` for API hooks
+- Animations via framer-motion
+- Contact form via react-hook-form + zod
 
 ### `lib/db` (`@workspace/db`)
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
+Database layer using Drizzle ORM with PostgreSQL. Schema tables:
 
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
+- `profileTable` — owner profile
+- `projectsTable` — portfolio projects
+- `skillsTable` — skills
+- `contactMessagesTable` — contact form submissions
 
 ### `lib/api-spec` (`@workspace/api-spec`)
 
@@ -82,15 +110,3 @@ Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.t
 2. `lib/api-zod/src/generated/` — Zod schemas
 
 Run codegen: `pnpm --filter @workspace/api-spec run codegen`
-
-### `lib/api-zod` (`@workspace/api-zod`)
-
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
-
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.

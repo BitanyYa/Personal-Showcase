@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Portfolio API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: portfolio
+    description: Portfolio data operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,68 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /portfolio/profile:
+    get:
+      operationId: getProfile
+      tags: [portfolio]
+      summary: Get profile info
+      description: Returns the portfolio owner's profile
+      responses:
+        "200":
+          description: Profile data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+  /portfolio/projects:
+    get:
+      operationId: getProjects
+      tags: [portfolio]
+      summary: Get all projects
+      description: Returns list of projects
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+  /portfolio/skills:
+    get:
+      operationId: getSkills
+      tags: [portfolio]
+      summary: Get all skills
+      description: Returns list of skills grouped by category
+      responses:
+        "200":
+          description: List of skills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Skill"
+  /portfolio/contact:
+    post:
+      operationId: sendContact
+      tags: [portfolio]
+      summary: Send contact message
+      description: Sends a contact message from the portfolio visitor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessage"
+      responses:
+        "200":
+          description: Message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +96,101 @@ components:
           type: string
       required:
         - status
-
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        title:
+          type: string
+        bio:
+          type: string
+        location:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        github:
+          type: ["string", "null"]
+        linkedin:
+          type: ["string", "null"]
+        avatarUrl:
+          type: ["string", "null"]
+      required:
+        - id
+        - name
+        - title
+        - bio
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        githubUrl:
+          type: ["string", "null"]
+        liveUrl:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - title
+        - description
+        - tags
+        - featured
+        - sortOrder
+    Skill:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        level:
+          type: integer
+        sortOrder:
+          type: integer
+      required:
+        - id
+        - name
+        - category
+        - level
+        - sortOrder
+    ContactMessage:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        message:
+          type: string
+      required:
+        - name
+        - email
+        - message
+    ContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message

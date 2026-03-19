@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For elegant page transitions and scroll-triggered animations"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+  "zod": "For contact form schema validation"
+
+images:
+  - path: "artifacts/portfolio/public/images/hero-bg.png"
+    description: "Abstract elegant dark background with soft blurred lighting and subtle geometric curves, muted indigo and slate colors, highly professional and modern minimalist style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/portfolio/public/images/avatar.png"
+    description: "Minimalist modern 3D rendered avatar of a professional developer, sleek and elegant, soft studio lighting, neutral background"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react
+  - Implementing a single-page app architecture with smooth scrolling
+  - Form validation utilizes Zod matching the API schemas
