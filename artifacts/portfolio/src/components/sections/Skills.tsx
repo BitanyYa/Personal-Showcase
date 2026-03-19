@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useGetSkills } from "@workspace/api-client-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { Terminal } from "lucide-react";
 
 export function Skills() {
   const { data: skills, isLoading } = useGetSkills();
@@ -34,15 +33,17 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="py-24 bg-muted/30">
+    <section id="skills" className="py-24 bg-muted/20 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">Capabilities</h2>
+        <div className="mb-16">
+          <h2 className="text-sm font-display text-primary uppercase tracking-wider mb-2 flex items-center gap-2">
+            <Terminal size={16} /> ~/skills
+          </h2>
           <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-            My Technical Arsenal
+            Technical Stack
           </h3>
-          <p className="mt-4 text-muted-foreground">
-            A comprehensive overview of my technical skills and proficiency levels across different domains.
+          <p className="mt-4 text-muted-foreground font-sans max-w-2xl">
+            Libraries, frameworks, and tools I use to build robust applications.
           </p>
         </div>
 
@@ -51,30 +52,28 @@ export function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
         >
           {Object.entries(groupedSkills).map(([category, categorySkills]) => (
             <motion.div key={category} variants={itemVariants}>
-              <Card className="h-full bg-card hover:shadow-lg transition-shadow duration-300 border-border/50">
-                <CardContent className="p-6">
-                  <h4 className="text-xl font-display font-semibold mb-6 pb-2 border-b border-border">
-                    {category}
-                  </h4>
-                  <div className="space-y-6">
-                    {categorySkills
-                      .sort((a, b) => a.sortOrder - b.sortOrder)
-                      .map((skill) => (
-                        <div key={skill.id} className="space-y-2">
-                          <div className="flex justify-between items-center text-sm">
-                            <span className="font-medium text-foreground">{skill.name}</span>
-                            <span className="text-muted-foreground">{skill.level}%</span>
-                          </div>
-                          <Progress value={skill.level} className="h-2" />
-                        </div>
-                      ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="h-full flex flex-col">
+                <h4 className="text-lg font-display text-primary mb-4 flex items-center gap-2">
+                  <span className="opacity-70">//</span> {category.toLowerCase()}
+                </h4>
+                <div className="flex flex-wrap gap-3">
+                  {categorySkills
+                    .sort((a, b) => a.sortOrder - b.sortOrder)
+                    .map((skill) => (
+                      <div 
+                        key={skill.id} 
+                        className="px-4 py-2 bg-card border border-primary/40 text-foreground font-sans text-sm hover:bg-primary/10 hover:border-primary transition-colors cursor-default"
+                        style={{ clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)" }}
+                      >
+                        {skill.name}
+                      </div>
+                    ))}
+                </div>
+              </div>
             </motion.div>
           ))}
         </motion.div>

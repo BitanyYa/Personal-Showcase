@@ -27,8 +27,8 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg shadow-sm border-b border-border"
-          : "bg-transparent"
+          ? "bg-background/90 backdrop-blur-md shadow-sm border-b border-primary/50"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,10 +36,11 @@ export function Navbar() {
           <div className="flex-shrink-0">
             <a
               href="#"
-              className="font-display font-bold text-2xl tracking-tighter hover:opacity-80 transition-opacity"
+              className="font-display font-bold text-xl tracking-tighter hover:text-primary transition-colors flex items-center gap-2"
             >
-              {profile?.name ? profile.name.split(" ")[0] : "Portfolio"}
-              <span className="text-primary">.</span>
+              <span className="text-primary">{"> "}</span>
+              {profile?.name ? "Bitanya Wondimagegn".split(" ")[0].toLowerCase() : "portfolio"}
+              <span className="animate-blink">_</span>
             </a>
           </div>
 
@@ -50,7 +51,7 @@ export function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-foreground/80 hover:text-foreground font-medium transition-colors"
+                  className="font-display text-sm text-foreground/80 hover:text-primary font-medium transition-all hover:border-b-2 hover:border-primary pb-1"
                 >
                   {link.name}
                 </a>
@@ -77,7 +78,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-md border-b border-primary/50 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
               {navLinks.map((link) => (
@@ -85,7 +86,7 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-3 text-base font-medium text-foreground/80 hover:text-foreground hover:bg-muted rounded-xl transition-colors"
+                  className="block px-3 py-3 font-display text-base font-medium text-foreground/80 hover:text-primary hover:bg-muted/50 rounded-md transition-colors"
                 >
                   {link.name}
                 </a>

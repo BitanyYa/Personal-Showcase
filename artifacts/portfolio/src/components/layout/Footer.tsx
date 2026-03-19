@@ -6,21 +6,21 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-muted/50 border-t border-border py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        <h2 className="font-display font-bold text-2xl mb-6">
-          {profile?.name || "Portfolio"}<span className="text-primary">.</span>
-        </h2>
+    <footer className="bg-background border-t border-border py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p className="text-muted-foreground text-sm font-display">
+          <span className="text-primary">{">"}</span> &copy; {currentYear} Bitanya Wondimagegn. All rights reserved.
+        </p>
         
-        <div className="flex space-x-6 mb-8">
+        <div className="flex space-x-6">
           {profile?.github && (
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:border-primary hover:text-primary transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <Github size={20} />
+              <Github size={18} />
             </a>
           )}
           {profile?.linkedin && (
@@ -28,24 +28,20 @@ export function Footer() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:border-primary hover:text-primary transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <Linkedin size={20} />
+              <Linkedin size={18} />
             </a>
           )}
           {profile?.email && (
             <a
               href={`mailto:${profile.email}`}
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:border-primary hover:text-primary transition-all shadow-sm hover:shadow-md hover:-translate-y-1"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <Mail size={20} />
+              <Mail size={18} />
             </a>
           )}
         </div>
-        
-        <p className="text-muted-foreground text-sm">
-          &copy; {currentYear} {profile?.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Send, Loader2 } from "lucide-react";
+import { Send, Loader2, Terminal } from "lucide-react";
 import { useSendContact } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,15 +44,15 @@ export function Contact() {
       {
         onSuccess: (response) => {
           toast({
-            title: "Message Sent!",
-            description: response.message || "Thank you for reaching out. I'll get back to you soon.",
+            title: "Transmission Success",
+            description: response.message || "Message received. Acknowledgment pending.",
           });
           form.reset();
         },
         onError: () => {
           toast({
-            title: "Error",
-            description: "Failed to send message. Please try again later.",
+            title: "Transmission Failed",
+            description: "Connection error. Please try again.",
             variant: "destructive",
           });
         },
@@ -61,8 +61,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-muted/30 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
+    <section id="contact" className="py-24 bg-muted/10 relative overflow-hidden border-t border-border">
+      <div className="absolute inset-0 bg-grid-pattern opacity-5" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -72,14 +72,14 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-sm font-bold text-primary uppercase tracking-wider mb-2">Get In Touch</h2>
+            <h2 className="text-sm font-display text-primary uppercase tracking-wider mb-2 flex items-center gap-2">
+              <Terminal size={16} /> ~/contact
+            </h2>
             <h3 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6">
-              Let's build something amazing together.
+              Establish Connection
             </h3>
-            <p className="text-lg text-muted-foreground mb-8">
-              Whether you have a question, a project idea, or just want to say hi, 
-              my inbox is always open. Fill out the form and I'll get back to you 
-              as soon as possible.
+            <p className="text-lg text-muted-foreground mb-8 font-sans">
+              Open to new opportunities and interesting projects. Execute the form to establish a secure connection.
             </p>
           </motion.div>
 
@@ -88,8 +88,15 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-card p-8 rounded-3xl shadow-xl border border-border"
+            className="bg-card p-8 border border-border shadow-[0_0_20px_rgba(0,0,0,0.5)]"
           >
+            <div className="flex items-center gap-2 mb-6 border-b border-border pb-4">
+              <div className="w-3 h-3 rounded-full bg-destructive/80" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+              <div className="w-3 h-3 rounded-full bg-primary/80" />
+              <span className="ml-2 font-display text-xs text-muted-foreground">new_message.sh</span>
+            </div>
+
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -97,9 +104,9 @@ export function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel className="font-display text-primary/80">Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" className="rounded-xl bg-background border-border py-6" {...field} />
+                        <Input placeholder="user_identifier" className="rounded-none bg-background border-border focus:border-primary py-6 font-display" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -111,9 +118,9 @@ export function Contact() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email</FormLabel>
+                      <FormLabel className="font-display text-primary/80">Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="john@example.com" type="email" className="rounded-xl bg-background border-border py-6" {...field} />
+                        <Input placeholder="user@domain.com" type="email" className="rounded-none bg-background border-border focus:border-primary py-6 font-display" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -125,11 +132,11 @@ export function Contact() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message</FormLabel>
+                      <FormLabel className="font-display text-primary/80">Payload</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="Tell me about your project..." 
-                          className="rounded-xl bg-background border-border min-h-[150px] resize-none" 
+                          placeholder="Enter message body here..." 
+                          className="rounded-none bg-background border-border focus:border-primary min-h-[150px] resize-none font-display" 
                           {...field} 
                         />
                       </FormControl>
@@ -141,15 +148,15 @@ export function Contact() {
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="w-full rounded-xl py-6 text-base group"
+                  className="w-full rounded-none py-6 text-base font-display bg-primary text-primary-foreground hover:bg-primary/90 group"
                   disabled={sendContactMutation.isPending}
                 >
                   {sendContactMutation.isPending ? (
                     <Loader2 className="w-5 h-5 animate-spin mr-2" />
                   ) : (
                     <>
-                      Send Message
-                      <Send className="w-5 h-5 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      $ ./send.sh
+                      <Send className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </>
                   )}
                 </Button>
