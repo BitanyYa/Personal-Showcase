@@ -27,7 +27,7 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/90 backdrop-blur-md shadow-sm border-b border-primary/50"
+          ? "bg-background/80 backdrop-blur-lg shadow-sm border-b border-border/50"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -36,11 +36,9 @@ export function Navbar() {
           <div className="flex-shrink-0">
             <a
               href="#"
-              className="font-display font-bold text-xl tracking-tighter hover:text-primary transition-colors flex items-center gap-2"
+              className="font-display font-bold text-2xl tracking-tight text-primary hover:text-primary/80 transition-colors"
             >
-              <span className="text-primary">{"> "}</span>
-              {profile?.name ? "Bitanya Wondimagegn".split(" ")[0].toLowerCase() : "portfolio"}
-              <span className="animate-blink">_</span>
+              Bitanya
             </a>
           </div>
 
@@ -51,9 +49,10 @@ export function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="font-display text-sm text-foreground/80 hover:text-primary font-medium transition-all hover:border-b-2 hover:border-primary pb-1"
+                  className="font-display text-[15px] text-foreground/80 hover:text-primary font-medium transition-all relative group py-2"
                 >
                   {link.name}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full rounded-full"></span>
                 </a>
               ))}
             </div>
@@ -63,7 +62,7 @@ export function Navbar() {
           <div className="md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-foreground hover:text-primary transition-colors p-2"
+              className="text-foreground hover:text-primary transition-colors p-2 rounded-full hover:bg-muted"
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -78,15 +77,15 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/95 backdrop-blur-md border-b border-primary/50 overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-md border-b border-border/50 overflow-hidden"
           >
-            <div className="px-4 pt-2 pb-6 space-y-1">
+            <div className="px-4 pt-2 pb-6 space-y-2">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-3 py-3 font-display text-base font-medium text-foreground/80 hover:text-primary hover:bg-muted/50 rounded-md transition-colors"
+                  className="block px-4 py-3 font-display text-base font-medium text-foreground/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-colors"
                 >
                   {link.name}
                 </a>

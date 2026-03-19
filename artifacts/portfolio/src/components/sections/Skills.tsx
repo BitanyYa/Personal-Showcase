@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { useGetSkills } from "@workspace/api-client-react";
-import { Terminal } from "lucide-react";
 
 export function Skills() {
   const { data: skills, isLoading } = useGetSkills();
@@ -33,17 +32,17 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="py-24 bg-muted/20 border-t border-border">
+    <section id="skills" className="py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-16">
-          <h2 className="text-sm font-display text-primary uppercase tracking-wider mb-2 flex items-center gap-2">
-            <Terminal size={16} /> ~/skills
+        <div className="mb-16 text-center md:text-left">
+          <h2 className="text-sm font-display text-primary font-semibold tracking-widest uppercase mb-3">
+            Expertise
           </h2>
           <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-            Technical Stack
+            Technical Arsenal
           </h3>
-          <p className="mt-4 text-muted-foreground font-sans max-w-2xl">
-            Libraries, frameworks, and tools I use to build robust applications.
+          <p className="mt-4 text-muted-foreground font-sans max-w-2xl text-lg font-light mx-auto md:mx-0">
+            The languages, frameworks, and tools I use to craft polished applications.
           </p>
         </div>
 
@@ -52,13 +51,13 @@ export function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
         >
           {Object.entries(groupedSkills).map(([category, categorySkills]) => (
             <motion.div key={category} variants={itemVariants}>
-              <div className="h-full flex flex-col">
-                <h4 className="text-lg font-display text-primary mb-4 flex items-center gap-2">
-                  <span className="opacity-70">//</span> {category.toLowerCase()}
+              <div className="h-full flex flex-col bg-card border border-border/50 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow">
+                <h4 className="text-xl font-display font-semibold text-foreground mb-6 pb-4 border-b border-border/50">
+                  {category}
                 </h4>
                 <div className="flex flex-wrap gap-3">
                   {categorySkills
@@ -66,8 +65,7 @@ export function Skills() {
                     .map((skill) => (
                       <div 
                         key={skill.id} 
-                        className="px-4 py-2 bg-card border border-primary/40 text-foreground font-sans text-sm hover:bg-primary/10 hover:border-primary transition-colors cursor-default"
-                        style={{ clipPath: "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)" }}
+                        className="px-4 py-2 bg-primary/5 text-primary font-medium font-sans text-sm rounded-full border border-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
                       >
                         {skill.name}
                       </div>

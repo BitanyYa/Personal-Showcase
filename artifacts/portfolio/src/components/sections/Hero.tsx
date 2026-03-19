@@ -11,13 +11,13 @@ export function Hero() {
     return (
       <section className="min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-20">
         <div className="space-y-6 max-w-3xl">
-          <Skeleton className="h-6 w-32 rounded-sm" />
-          <Skeleton className="h-16 w-3/4 rounded-sm" />
-          <Skeleton className="h-16 w-1/2 rounded-sm" />
-          <Skeleton className="h-6 w-2/3 rounded-sm mt-6" />
+          <Skeleton className="h-6 w-32 rounded-full" />
+          <Skeleton className="h-16 w-3/4 rounded-2xl" />
+          <Skeleton className="h-16 w-1/2 rounded-2xl" />
+          <Skeleton className="h-6 w-2/3 rounded-full mt-6" />
           <div className="flex gap-4 mt-8">
-            <Skeleton className="h-12 w-36 rounded-sm" />
-            <Skeleton className="h-12 w-36 rounded-sm" />
+            <Skeleton className="h-14 w-40 rounded-full" />
+            <Skeleton className="h-14 w-40 rounded-full" />
           </div>
         </div>
       </section>
@@ -25,46 +25,43 @@ export function Hero() {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-grid-pattern">
-      {/* Overlay to fade out grid at edges */}
-      <div className="absolute inset-0 bg-background/50 z-0 pointer-events-none" />
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-background">
+      {/* Soft gradient background blob */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-tr from-primary/10 to-secondary/30 rounded-full blur-[100px] opacity-70 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center md:text-left">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-4xl"
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-4xl mx-auto md:mx-0"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-primary/30 bg-primary/5 text-primary font-display text-sm mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="inline-block mb-4 px-4 py-1.5 rounded-full bg-primary/10 text-primary font-medium text-sm"
           >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            System initialized
+            {profile?.title || "Developer"} {profile?.location && `based in ${profile.location}`}
           </motion.div>
           
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-foreground leading-tight tracking-tight mb-6">
-            Hi, I'm <span className="text-primary">Bitanya</span>
-            <span className="animate-blink text-primary">_</span>
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">Bitanya</span>
           </h1>
           
-          <p className="text-xl sm:text-2xl text-muted-foreground mb-10 max-w-2xl leading-relaxed font-sans">
-            I'm a <span className="text-primary font-semibold">{profile?.title || "Developer"}</span> {profile?.location && `based in ${profile.location}`}. 
-            I build sharp, scalable, and resilient digital solutions from the ground up.
+          <p className="text-xl sm:text-2xl text-muted-foreground mb-10 max-w-2xl mx-auto md:mx-0 leading-relaxed font-sans font-light">
+            I craft elegant, scalable, and beautifully engineered digital experiences from the ground up.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 font-display">
-            <Button size="lg" className="rounded-none px-8 py-6 text-base shadow-[0_0_15px_rgba(0,255,204,0.3)] bg-primary text-primary-foreground hover:bg-primary/90 group" asChild>
+          <div className="flex flex-col sm:flex-row gap-4 font-display justify-center md:justify-start">
+            <Button size="lg" className="rounded-full px-8 py-6 text-base shadow-sm bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-md transition-all group" asChild>
               <a href="#projects">
-                $ execute --work
+                View My Work
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" className="rounded-none px-8 py-6 text-base border-primary/50 text-primary hover:bg-primary/10 hover:text-primary transition-colors" asChild>
-              <a href="#contact">$ contact --ping</a>
+            <Button size="lg" variant="outline" className="rounded-full px-8 py-6 text-base border-primary/20 text-primary hover:bg-primary/5 hover:text-primary transition-colors" asChild>
+              <a href="#contact">Get in Touch</a>
             </Button>
           </div>
         </motion.div>
@@ -73,11 +70,11 @@ export function Hero() {
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-primary"
+        transition={{ delay: 1.2, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-muted-foreground hover:text-primary transition-colors"
       >
         <a href="#about" aria-label="Scroll down">
-          <ChevronDown size={32} />
+          <ChevronDown size={32} strokeWidth={1.5} />
         </a>
       </motion.div>
     </section>

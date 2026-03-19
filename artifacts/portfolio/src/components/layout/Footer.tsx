@@ -6,19 +6,23 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background border-t border-border py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-muted-foreground text-sm font-display">
-          <span className="text-primary">{">"}</span> &copy; {currentYear} Bitanya Wondimagegn. All rights reserved.
-        </p>
+    <footer className="bg-background border-t border-border/50 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col items-center md:items-start gap-2">
+          <span className="font-display font-bold text-xl tracking-tight text-primary">Bitanya</span>
+          <p className="text-muted-foreground text-sm font-sans font-light">
+            &copy; {currentYear} Bitanya Wondimagegn. All rights reserved.
+          </p>
+        </div>
         
-        <div className="flex space-x-6">
+        <div className="flex items-center space-x-4">
           {profile?.github && (
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              aria-label="GitHub"
             >
               <Github size={18} />
             </a>
@@ -28,7 +32,8 @@ export function Footer() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              aria-label="LinkedIn"
             >
               <Linkedin size={18} />
             </a>
@@ -36,7 +41,8 @@ export function Footer() {
           {profile?.email && (
             <a
               href={`mailto:${profile.email}`}
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              aria-label="Email"
             >
               <Mail size={18} />
             </a>
