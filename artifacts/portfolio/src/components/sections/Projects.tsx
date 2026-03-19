@@ -40,7 +40,17 @@ export function Projects() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card className="group h-full flex flex-col border border-border border-t-[3px] border-t-primary hover:border-primary/50 transition-all duration-300 bg-card rounded-none">
+              <Card className="group h-full flex flex-col border border-border border-t-[3px] border-t-primary hover:border-primary/50 transition-all duration-300 bg-card rounded-none overflow-hidden">
+                {project.imageUrl && (
+                  <div className="overflow-hidden border-b border-border h-44 relative">
+                    <img
+                      src={project.imageUrl}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                  </div>
+                )}
                 <CardHeader className="p-6 pb-2">
                   <div className="flex justify-between items-start mb-2">
                     {project.featured ? (
