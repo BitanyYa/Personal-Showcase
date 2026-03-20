@@ -137,10 +137,10 @@
     box-shadow: -12px 20px 40px hsl(270 91% 65% / 0.25), 0 0 0 1px hsl(270 91% 65% / 0.15);
   }
   .glow-border {
-    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.3), 0 0 20px hsl(270 91% 65% / 0.1);
+    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.12), 0 0 12px hsl(270 91% 65% / 0.05);
   }
   .glow-border:hover {
-    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.6), 0 0 30px hsl(270 91% 65% / 0.2);
+    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.25), 0 0 18px hsl(270 91% 65% / 0.08);
   }
   .bg-grid-pattern {
     background-image: repeating-linear-gradient(to right, transparent, transparent 49px, rgba(255, 255, 255, 0.03) 49px, rgba(255, 255, 255, 0.03) 50px),

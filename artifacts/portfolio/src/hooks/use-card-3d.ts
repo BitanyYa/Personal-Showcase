@@ -18,7 +18,7 @@ export function useCard3D(strength = 12) {
   const shineBackground = useTransform(
     [shineX, shineY],
     ([sx, sy]) =>
-      `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.18) 0%, rgba(99,102,241,0.07) 45%, transparent 70%)`
+      `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.07) 0%, rgba(99,102,241,0.03) 45%, transparent 65%)`
   );
 
   function onMouseMove(e: React.MouseEvent<HTMLDivElement>) {

@@ -34,7 +34,7 @@ export function Contact() {
   const rotateY = useTransform(x, [-0.5, 0.5], ["-6deg", "6deg"]);
   const shineBackground = useTransform(
     [shineX, shineY],
-    ([sx, sy]) => `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.15) 0%, transparent 65%)`
+    ([sx, sy]) => `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.06) 0%, transparent 60%)`
   );
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {

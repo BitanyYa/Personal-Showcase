@@ -33,7 +33,7 @@ function ProjectCard({ project, index }: {
   const rotateY = useTransform(x, [-0.5, 0.5], ["-8deg", "8deg"]);
 
   const shineBackground = useTransform([shineX, shineY], ([sx, sy]) =>
-    `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.2) 0%, rgba(99,102,241,0.08) 40%, transparent 70%)`
+    `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(168,85,247,0.07) 0%, rgba(99,102,241,0.03) 40%, transparent 65%)`
   );
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {

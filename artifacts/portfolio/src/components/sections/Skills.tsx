@@ -53,7 +53,7 @@ function SkillCard({ name, index }: { name: string; index: number }) {
         <div style={{ transform: "translateZ(20px)", transformStyle: "preserve-3d" }}
           className="w-12 h-12 flex items-center justify-center">
           {iconUrl ? (
-            <img src={iconUrl} alt={name} className="w-full h-full object-contain drop-shadow-[0_2px_8px_rgba(168,85,247,0.4)]" loading="lazy" />
+            <img src={iconUrl} alt={name} className="w-full h-full object-contain drop-shadow-[0_2px_6px_rgba(168,85,247,0.2)]" loading="lazy" />
           ) : (
             <span className="text-primary font-bold text-xl">{name.charAt(0)}</span>
           )}
