@@ -63,7 +63,8 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 bg-background relative overflow-hidden">
       {/* Background accent */}
-      <div className="absolute top-0 right-0 w-full h-[300px] bg-secondary/50 -skew-y-3 origin-top-right -z-10" />
+      <div className="absolute top-0 right-0 w-full h-[400px] bg-primary/10 -skew-y-3 origin-top-right -z-10 blur-3xl opacity-50" />
+      <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -z-10" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -74,7 +75,7 @@ export function Contact() {
             transition={{ duration: 0.6 }}
             className="text-center md:text-left"
           >
-            <h2 className="text-sm font-display text-primary font-semibold tracking-widest uppercase mb-3">
+            <h2 className="text-sm font-display text-primary font-semibold tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_rgba(168,85,247,0.3)]">
               Contact
             </h2>
             <h3 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-6">
@@ -90,11 +91,8 @@ export function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-card p-8 md:p-10 rounded-3xl shadow-lg border border-border/50 relative"
+            className="card-3d glow-border bg-card p-8 md:p-10 rounded-3xl relative"
           >
-            {/* Decorative element */}
-            <div className="absolute -top-4 -right-4 w-20 h-20 bg-primary/10 rounded-full blur-xl -z-10" />
-
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -106,7 +104,7 @@ export function Contact() {
                       <FormControl>
                         <Input 
                           placeholder="Your name" 
-                          className="rounded-xl bg-muted/30 border-border/50 focus:border-primary focus:ring-primary/20 py-6" 
+                          className="rounded-xl bg-background border-border focus:border-primary focus:ring-primary focus:shadow-[0_0_15px_hsl(270_91%_65%/0.3)] transition-all py-6" 
                           {...field} 
                         />
                       </FormControl>
@@ -125,7 +123,7 @@ export function Contact() {
                         <Input 
                           placeholder="your.email@example.com" 
                           type="email" 
-                          className="rounded-xl bg-muted/30 border-border/50 focus:border-primary focus:ring-primary/20 py-6" 
+                          className="rounded-xl bg-background border-border focus:border-primary focus:ring-primary focus:shadow-[0_0_15px_hsl(270_91%_65%/0.3)] transition-all py-6" 
                           {...field} 
                         />
                       </FormControl>
@@ -143,7 +141,7 @@ export function Contact() {
                       <FormControl>
                         <Textarea 
                           placeholder="Tell me about your project..." 
-                          className="rounded-xl bg-muted/30 border-border/50 focus:border-primary focus:ring-primary/20 min-h-[160px] resize-none p-4" 
+                          className="rounded-xl bg-background border-border focus:border-primary focus:ring-primary focus:shadow-[0_0_15px_hsl(270_91%_65%/0.3)] transition-all min-h-[160px] resize-none p-4" 
                           {...field} 
                         />
                       </FormControl>
@@ -155,7 +153,7 @@ export function Contact() {
                 <Button 
                   type="submit" 
                   size="lg" 
-                  className="w-full rounded-xl py-6 text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-md transition-all group"
+                  className="w-full rounded-xl py-6 text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_15px_hsl(270_91%_65%/0.3)] hover:shadow-[0_0_25px_hsl(270_91%_65%/0.6)] transition-all group"
                   disabled={sendContactMutation.isPending}
                 >
                   {sendContactMutation.isPending ? (

@@ -35,7 +35,7 @@ export function Skills() {
     <section id="skills" className="py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-16 text-center md:text-left">
-          <h2 className="text-sm font-display text-primary font-semibold tracking-widest uppercase mb-3">
+          <h2 className="text-sm font-display text-primary font-semibold tracking-widest uppercase mb-3 drop-shadow-[0_0_8px_rgba(168,85,247,0.3)]">
             Expertise
           </h2>
           <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground">
@@ -54,8 +54,8 @@ export function Skills() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
         >
           {Object.entries(groupedSkills).map(([category, categorySkills]) => (
-            <motion.div key={category} variants={itemVariants}>
-              <div className="h-full flex flex-col bg-card border border-border/50 rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow">
+            <motion.div key={category} variants={itemVariants} className="h-full">
+              <div className="card-3d glow-border h-full flex flex-col bg-card rounded-2xl p-8">
                 <h4 className="text-xl font-display font-semibold text-foreground mb-6 pb-4 border-b border-border/50">
                   {category}
                 </h4>
@@ -65,7 +65,7 @@ export function Skills() {
                     .map((skill) => (
                       <div 
                         key={skill.id} 
-                        className="px-4 py-2 bg-primary/5 text-primary font-medium font-sans text-sm rounded-full border border-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
+                        className="px-4 py-2 bg-secondary text-primary font-medium font-sans text-sm rounded-full border border-primary/30 transition-all hover:scale-105 hover:shadow-[0_0_15px_hsl(270_91%_65%/0.4)] hover:bg-primary/10 hover:border-primary/60 cursor-default"
                       >
                         {skill.name}
                       </div>

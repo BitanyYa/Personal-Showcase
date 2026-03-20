@@ -49,88 +49,55 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 2px);
   
-  --shadow-sm: 0 2px 8px 0 hsl(270 60% 40% / 0.04);
-  --shadow-md: 0 4px 16px 0 hsl(270 60% 40% / 0.06);
-  --shadow-lg: 0 8px 24px 0 hsl(270 60% 40% / 0.08);
+  --shadow-sm: 0 2px 8px 0 hsl(270 91% 65% / 0.15);
+  --shadow-md: 0 4px 16px 0 hsl(270 91% 65% / 0.2);
+  --shadow-lg: 0 8px 32px 0 hsl(270 91% 65% / 0.25);
 }
 
-:root {
+:root, .dark {
   --app-font-sans: 'Plus Jakarta Sans', sans-serif;
   --app-font-display: 'Plus Jakarta Sans', sans-serif;
   
-  --background: 40 30% 97%;
-  --foreground: 240 10% 15%;
+  --background: 224 71% 4%;
+  --foreground: 213 31% 91%;
   
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 15%;
-  --card-border: 260 20% 88%;
+  --card: 224 71% 7%;
+  --card-foreground: 213 31% 91%;
+  --card-border: 217 33% 17%;
   
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 15%;
-  --popover-border: 260 20% 88%;
+  --popover: 224 71% 7%;
+  --popover-foreground: 213 31% 91%;
+  --popover-border: 217 33% 17%;
   
-  --primary: 270 60% 40%;
+  --primary: 270 91% 65%;
   --primary-foreground: 0 0% 100%;
   
-  --secondary: 260 30% 93%;
-  --secondary-foreground: 270 60% 30%;
+  --secondary: 222 47% 11%;
+  --secondary-foreground: 213 31% 91%;
   
-  --muted: 260 20% 95%;
-  --muted-foreground: 240 10% 45%;
+  --muted: 223 47% 11%;
+  --muted-foreground: 215 20% 55%;
   
-  --accent: 270 60% 40%;
+  --accent: 270 91% 65%;
   --accent-foreground: 0 0% 100%;
   
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 260 20% 88%;
-  --input: 260 20% 88%;
-  --ring: 270 60% 40%;
+  --border: 216 34% 17%;
+  --input: 216 34% 17%;
+  --ring: 270 91% 65%;
 
   --radius: 0.875rem;
 
-  --sidebar-background: 40 30% 97%;
-  --sidebar-foreground: 240 10% 15%;
-  --sidebar-primary: 270 60% 40%;
+  --sidebar-background: 224 71% 4%;
+  --sidebar-foreground: 213 31% 91%;
+  --sidebar-primary: 270 91% 65%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 260 30% 93%;
-  --sidebar-accent-foreground: 270 60% 30%;
-  --sidebar-border: 260 20% 88%;
-  --sidebar-ring: 270 60% 40%;
-}
-
-.dark {
-  /* Force light theme by keeping same as root */
-  --background: 40 30% 97%;
-  --foreground: 240 10% 15%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 15%;
-  --card-border: 260 20% 88%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 15%;
-  --popover-border: 260 20% 88%;
-  
-  --primary: 270 60% 40%;
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 260 30% 93%;
-  --secondary-foreground: 270 60% 30%;
-  
-  --muted: 260 20% 95%;
-  --muted-foreground: 240 10% 45%;
-  
-  --accent: 270 60% 40%;
-  --accent-foreground: 0 0% 100%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-
-  --border: 260 20% 88%;
-  --input: 260 20% 88%;
-  --ring: 270 60% 40%;
+  --sidebar-accent: 222 47% 11%;
+  --sidebar-accent-foreground: 213 31% 91%;
+  --sidebar-border: 216 34% 17%;
+  --sidebar-ring: 270 91% 65%;
 }
 
 @layer base {
@@ -149,5 +116,34 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--app-font-display);
     @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card-3d:hover {
+    transform: perspective(1000px) rotateX(-4deg) rotateY(4deg) translateY(-8px);
+    box-shadow: 12px 20px 40px hsl(270 91% 65% / 0.25), 0 0 0 1px hsl(270 91% 65% / 0.15);
+  }
+  .card-3d-left {
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .card-3d-left:hover {
+    transform: perspective(1000px) rotateX(-4deg) rotateY(-4deg) translateY(-8px);
+    box-shadow: -12px 20px 40px hsl(270 91% 65% / 0.25), 0 0 0 1px hsl(270 91% 65% / 0.15);
+  }
+  .glow-border {
+    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.3), 0 0 20px hsl(270 91% 65% / 0.1);
+  }
+  .glow-border:hover {
+    box-shadow: 0 0 0 1px hsl(270 91% 65% / 0.6), 0 0 30px hsl(270 91% 65% / 0.2);
+  }
+  .bg-grid-pattern {
+    background-image: repeating-linear-gradient(to right, transparent, transparent 49px, rgba(255, 255, 255, 0.03) 49px, rgba(255, 255, 255, 0.03) 50px),
+                      repeating-linear-gradient(to bottom, transparent, transparent 49px, rgba(255, 255, 255, 0.03) 49px, rgba(255, 255, 255, 0.03) 50px);
   }
 }
